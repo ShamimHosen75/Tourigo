@@ -18,8 +18,8 @@ export default async function HomePage() {
   const today = new Date().toISOString().slice(0, 10);
   return (
     <>
-      <Hero />
       <TripFinder trips={packages.map((p) => toFinderTrip(p, today))} />
+      <Hero />
       <Categories categories={categories} counts={counts} />
       <PopularPackages packages={featured.map(toCard)} destinations={gallery.length} />
       <TourGuidePreview />
