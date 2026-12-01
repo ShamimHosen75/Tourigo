@@ -178,3 +178,32 @@ h4 {
   animation: shimmer-text 4s linear infinite;
 }
 .avatar-float  { animation: avatar-float 4s ease-in-out infinite; }
+
+/* Trip planner map pins (markers are plain DOM elements created by MapLibre) */
+.tp-pin {
+  white-space: nowrap;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(17, 17, 22, 0.92);
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.7);
+  transition: opacity 0.2s, background-color 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+.tp-pin span { color: #86efac; }
+.tp-pin[data-state='on'] { background: #f59e0b; border-color: #fbbf24; transform: scale(1.08); }
+.tp-pin[data-state='on'] span { color: #fff; }
+.tp-pin[data-state='dim'] { opacity: 0.35; }
+.tp-origin { position: relative; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.tp-origin i { width: 12px; height: 12px; border-radius: 9999px; background: #f59e0b; box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.3), 0 0 18px 4px rgba(245, 158, 11, 0.6); }
+.tp-origin b { margin-top: 4px; border-radius: 6px; background: #f97316; padding: 1px 6px; font-size: 10px; font-weight: 800; color: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  .tp-origin i { animation: tp-pulse 1.8s ease-out infinite; }
+}
+@keyframes tp-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55), 0 0 18px 4px rgba(245, 158, 11, 0.6); }
+  100% { box-shadow: 0 0 0 14px rgba(245, 158, 11, 0), 0 0 18px 4px rgba(245, 158, 11, 0.6); }
+}
