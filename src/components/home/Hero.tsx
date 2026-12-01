@@ -194,10 +194,11 @@ export function Hero() {
   return (
     <section
       ref={ref}
-      className="relative h-[calc(100svh-var(--header-h))] min-h-[660px] overflow-hidden bg-slate-950"
+      className="relative h-[calc(100svh-var(--header-h))] min-h-[660px] overflow-hidden bg-[#07070a]"
     >
       {/* ── Background: photo or illustrated art ──────────────────────── */}
-      <motion.div style={{ scale: bgScale }} className="absolute inset-0 origin-center">
+      {/* dimmed so this section matches the dark trip planner above it */}
+      <motion.div style={{ scale: bgScale }} className="absolute inset-0 origin-center brightness-[0.6] saturate-[0.85]">
         <AnimatePresence initial={false}>
           <motion.div
             key={mode}
@@ -221,14 +222,14 @@ export function Hero() {
       <WeatherCanvas mode={mode} />
 
       {/* ── Cinematic gradient overlays ───────────────────────────────── */}
-      {/* top fade */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-slate-950/60 via-slate-950/20 to-transparent" />
-      {/* bottom vignette — stronger */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-transparent" />
-      {/* left edge */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-slate-950/40 to-transparent" />
+      {/* top fade — blends into the planner's near-black */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-[#07070a] via-[#07070a]/60 to-transparent" />
+      {/* bottom vignette */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-[#07070a] via-[#07070a]/60 to-transparent" />
+      {/* left edge — keeps the text readable */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-[50%] bg-gradient-to-r from-[#07070a]/70 via-[#07070a]/25 to-transparent" />
       {/* right edge */}
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-slate-950/40 to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-40 bg-gradient-to-l from-[#07070a]/60 to-transparent" />
 
       {/* ── Colour accent tint layer (per weather mode) ───────────────── */}
       <AnimatePresence>
